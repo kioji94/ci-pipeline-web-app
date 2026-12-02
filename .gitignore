@@ -1,0 +1,10 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+.m2/
+
+# Local secrets and pipeline output
+jenkins/.env
+e2e-containers.log

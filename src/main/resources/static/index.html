@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CI Demo - Task Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Task Board</h1>
+    <p class="subtitle">Built, tested and shipped by a Jenkins pipeline</p>
+
+    <form id="task-form" autocomplete="off">
+      <input id="task-input" type="text" maxlength="100" placeholder="What needs doing?" aria-label="New task title">
+      <button id="add-btn" type="submit">Add</button>
+    </form>
+
+    <p id="error" role="alert" hidden></p>
+
+    <ul id="task-list"></ul>
+    <p id="count" aria-live="polite">0 tasks</p>
+
+    <footer id="build-info">loading build info...</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

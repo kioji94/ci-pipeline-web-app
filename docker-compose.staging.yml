@@ -1,0 +1,15 @@
+# Staging deployment, run by the pipeline on the main branch:
+#   APP_IMAGE=<registry>/ci-web-app:<tag> docker compose -p ci-web-app-staging -f docker-compose.staging.yml up -d --wait
+services:
+  app:
+    image: ${APP_IMAGE:?APP_IMAGE must be set to the image tag to deploy}
+    container_name: ci-web-app-staging
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health/readiness | grep -q UP"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s

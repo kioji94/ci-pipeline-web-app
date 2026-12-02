@@ -1,0 +1,25 @@
+# Throw-away test environment used by the E2E stage: the app + a Selenium Grid with Chrome.
+# No host ports are published, so parallel builds never collide (each build uses its own project name).
+#
+#   APP_IMAGE=ci-web-app:local docker compose -p ci-test -f docker-compose.test.yml up -d --wait
+#
+# Apple Silicon / ARM: set SELENIUM_IMAGE=seleniarm/standalone-chromium (or selenium/standalone-chromium)
+services:
+  app:
+    image: ${APP_IMAGE:-ci-web-app:local}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health/readiness | grep -q UP"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 15s
+
+  selenium:
+    image: ${SELENIUM_IMAGE:-selenium/standalone-chrome:4.27.0}
+    shm_size: 2gb
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:4444/status | grep -q '\"ready\": *true'"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s

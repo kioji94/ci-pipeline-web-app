@@ -1,0 +1,12 @@
+configuration-as-code
+job-dsl
+git
+workflow-aggregator
+pipeline-stage-view
+junit
+jacoco
+timestamper
+ansicolor
+credentials-binding
+github
+gitlab-plugin

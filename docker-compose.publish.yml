@@ -1,0 +1,8 @@
+# Overlay for runners that execute the tests on the host (GitHub Actions, local script):
+# publishes the Selenium Grid on localhost:4444 so the test JVM can reach it.
+#
+#   docker compose -f docker-compose.test.yml -f docker-compose.publish.yml up -d --wait
+services:
+  selenium:
+    ports:
+      - "127.0.0.1:4444:4444"

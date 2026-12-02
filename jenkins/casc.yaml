@@ -1,0 +1,36 @@
+# Jenkins Configuration as Code: the whole controller setup lives in Git, no clicking in the UI.
+# ${VAR:-default} values come from the container environment (see jenkins/docker-compose.yml and jenkins/.env).
+jenkins:
+  systemMessage: "CI Pipeline for a Web Application - configured by Configuration as Code"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID:-admin}"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: "${JENKINS_URL:-http://localhost:8080/}"
+
+# Seed job: a pipeline that reads the Jenkinsfile from your repository
+jobs:
+  - script: >
+      pipelineJob('ci-web-app') {
+        description('CI pipeline for the web application: build, test, dockerize, E2E, deploy')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('${REPO_URL:-https://github.com/YOUR-USER/ci-pipeline-web-app.git}') }
+                branches('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }

@@ -1,0 +1,3 @@
+# Send only the built JAR to the Docker daemon
+*
+!target/ci-web-app-*.jar
